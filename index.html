@@ -191,8 +191,9 @@
         }
     #mainTabBtn-plantoes, #mainTabBtn-equipe { display: none !important; }
 </style>
+<style>body.fg-locked > *:not(#fgGate){display:none!important}</style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
+<body class="fg-locked bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
 
     <div id="toastContainer" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-2.5 pointer-events-none"></div>
 
@@ -3863,5 +3864,57 @@
 })();
 </script>
 
+<div id="fgGate" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950 text-white flex justify-center p-5"><div class="w-full max-w-md my-auto">
+<div class="text-center mb-6"><div class="text-3xl font-extrabold tracking-tight">Front Gate</div><div class="text-slate-400 text-sm mt-1">Acesso autorizado &middot; PortariaPro</div></div>
+<div id="fgClient" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+<label class="text-xs font-bold text-slate-400 uppercase">Senha de acesso</label>
+<input id="fgKey" autocomplete="off" placeholder="PP-XXXX-XXXX-XXXX" class="w-full px-3.5 py-3 rounded-xl bg-slate-800 border border-slate-700 font-mono uppercase outline-none focus:border-indigo-400">
+<button id="fgEnter" class="w-full py-3 rounded-xl bg-indigo-600 font-bold">Entrar</button>
+<button id="fgToMaster" aria-label=" " class="fixed bottom-0 left-0 w-16 h-16 opacity-0 z-[10000]"></button></div>
+<div id="fgMLogin" hidden class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+<input id="fgUser" autocomplete="off" placeholder="Login master" class="w-full px-3.5 py-3 rounded-xl bg-slate-800 border border-slate-700 outline-none">
+<input id="fgPass" type="password" placeholder="Senha master" class="w-full px-3.5 py-3 rounded-xl bg-slate-800 border border-slate-700 outline-none">
+<button id="fgMEnter" class="w-full py-3 rounded-xl bg-indigo-600 font-bold">Entrar como master</button>
+<button id="fgBack" class="w-full text-xs text-slate-500 underline">Voltar</button></div>
+<div id="fgPanel" hidden class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+<div class="font-bold">Painel master &middot; senhas de clientes</div>
+<div class="flex gap-2"><input id="fgLabel" placeholder="Nome do cliente / condom&iacute;nio" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 outline-none"><button id="fgGen" class="px-4 rounded-xl bg-emerald-600 font-bold text-sm">Gerar</button></div>
+<div id="fgList" class="space-y-2"></div>
+<button id="fgOpen" class="w-full py-3 rounded-xl bg-indigo-600 font-bold">Abrir o aplicativo</button>
+<button id="fgOut" class="w-full text-xs text-slate-500 underline">Sair do painel</button></div>
+<p id="fgMsg" class="text-rose-400 text-sm text-center mt-3 min-h-[20px]"></p></div></div>
+<script>
+(function(){
+const DB_URL=''; /* Firebase Realtime Database, ex: 'https://SEU-PROJETO-default-rtdb.firebaseio.com'. Vazio = modo teste (so neste navegador) */
+const MUSER='frontgate',MHASH="57c8d051f11ac8c24a5900f14f70a98e6f1a7a2cc4e5b9317d315fee6c1ba6a1";
+const $=i=>document.getElementById(i),msg=t=>$('fgMsg').textContent=t||'';
+const dev=localStorage.getItem('fg_dev')||(()=>{const d=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now();localStorage.setItem('fg_dev',d);return d})();
+const show=id=>['fgClient','fgMLogin','fgPanel'].forEach(x=>$(x).hidden=x!==id);
+async function all(){if(DB_URL){const r=await fetch(DB_URL+'/fg_keys.json');return (await r.json())||{}}return JSON.parse(localStorage.getItem('fg_keys')||'{}')}
+async function put(k,v){if(DB_URL){await fetch(DB_URL+'/fg_keys/'+k+'.json',{method:'PUT',body:JSON.stringify(v)})}else{const a=await all();if(v===null)delete a[k];else a[k]=v;localStorage.setItem('fg_keys',JSON.stringify(a))}}
+function unlock(){document.body.classList.remove('fg-locked');$('fgGate').style.display='none'}
+async function enter(k){try{const r=(await all())[k];
+if(!r||!r.active){localStorage.removeItem('fg_ok');return msg('Senha inv\u00e1lida ou revogada.')}
+if(r.dev&&r.dev!==dev)return msg('Esta senha j\u00e1 est\u00e1 em uso em outro aparelho. Fale com o administrador.');
+if(!r.dev){r.dev=dev;r.first=new Date().toISOString();await put(k,r)}
+localStorage.setItem('fg_ok',k);unlock()}catch(e){msg('Sem conex\u00e3o com o servidor de acesso.')}}
+async function render(){const a=await all();const rows=Object.entries(a).sort((x,y)=>(y[1].created||'').localeCompare(x[1].created||''));
+$('fgList').innerHTML=rows.map(([k,v])=>`<div class="bg-slate-800 rounded-xl p-3"><div class="font-mono font-bold text-sm">${k}</div><div class="text-xs text-slate-400">${escapeHTML(v.label||'')} &middot; ${!v.active?'Revogada':v.dev?'Em uso (aparelho vinculado)':'Livre'}</div><div class="flex flex-wrap gap-2 mt-2 text-xs">
+<button data-a="c" data-k="${k}" class="px-2.5 py-1.5 rounded-lg bg-slate-700">Copiar</button><button data-a="w" data-k="${k}" class="px-2.5 py-1.5 rounded-lg bg-emerald-700">Enviar WhatsApp</button>${v.dev?`<button data-a="f" data-k="${k}" class="px-2.5 py-1.5 rounded-lg bg-slate-700">Liberar aparelho</button>`:''}<button data-a="r" data-k="${k}" class="px-2.5 py-1.5 rounded-lg bg-slate-700">${v.active?'Revogar':'Reativar'}</button><button data-a="d" data-k="${k}" class="px-2.5 py-1.5 rounded-lg bg-rose-900">Excluir</button></div></div>`).join('')||'<div class="text-sm text-slate-500">Nenhuma senha criada ainda.</div>'}
+$('fgList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,a=await all(),r=a[k];
+if(b.dataset.a==='w'){window.open('https://wa.me/?text='+encodeURIComponent('Sua senha de acesso ao PortariaPro: '+k+'\nUse em apenas um aparelho. N\u00e3o perca nem compartilhe esta senha.'));return}
+if(b.dataset.a==='c'){navigator.clipboard&&navigator.clipboard.writeText(k);return msg('Copiado: '+k)}
+if(b.dataset.a==='f')r.dev='';if(b.dataset.a==='r')r.active=!r.active;
+await put(k,b.dataset.a==='d'?null:r);render()};
+$('fgGen').onclick=async()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',g=()=>[...crypto.getRandomValues(new Uint8Array(4))].map(n=>c[n%c.length]).join('');
+const k='PP-'+g()+'-'+g()+'-'+g();await put(k,{label:$('fgLabel').value.trim(),active:true,dev:'',created:new Date().toISOString()});$('fgLabel').value='';msg('');render()};
+$('fgEnter').onclick=()=>enter($('fgKey').value.trim().toUpperCase());
+$('fgKey').onkeydown=e=>{if(e.key==='Enter')$('fgEnter').click()};
+$('fgToMaster').onclick=()=>{msg();show('fgMLogin')};$('fgBack').onclick=()=>{msg();show('fgClient')};
+$('fgMEnter').onclick=()=>{if($('fgUser').value.replace(/\s+/g,'').toLowerCase()===MUSER&&sha256hex('frontgate|'+$('fgPass').value.replace(/\s+/g,'').toLowerCase())===MHASH){$('fgPass').value='';msg();show('fgPanel');render()}else msg('Login ou senha master incorretos.')};
+$('fgOpen').onclick=unlock;$('fgOut').onclick=()=>location.reload();
+const saved=localStorage.getItem('fg_ok');if(saved)enter(saved);
+})();
+</script>
 </body>
 </html>
