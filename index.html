@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>PortariaPro Enterprise — Veículos, Pernoite &amp; Encomendas</title>
+    <title>FrontGate Enterprise — Veículos, Pernoite &amp; Encomendas</title>
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
             #printableReportBox { position: fixed; inset: 0; width: 100%; background: #ffffff; color: #000000; padding: 20px; }
         }
 
-        /* ===== PortariaPro UI refresh ===== */
+        /* ===== FrontGate UI refresh ===== */
         :root {
             --pp-ink: #172554;
             --pp-brand: #4338ca;
@@ -191,9 +191,8 @@
         }
     #mainTabBtn-plantoes, #mainTabBtn-equipe { display: none !important; }
 </style>
-<style>body.fg-locked > *:not(#fgGate){display:none!important}</style>
 </head>
-<body class="fg-locked bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
 
     <div id="toastContainer" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-2.5 pointer-events-none"></div>
 
@@ -210,7 +209,7 @@
                             <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
                         </div>
                         <div>
-                            <h1 class="text-xl font-extrabold tracking-tight">PortariaPro</h1>
+                            <h1 class="text-xl font-extrabold tracking-tight">FrontGate</h1>
                             <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-400">Enterprise Edition</span>
                         </div>
                     </div>
@@ -239,7 +238,7 @@
 
                     <form id="authForm-login" onsubmit="handleLoginSubmit(event)" class="space-y-4 animate-fade-slide">
                         <div>
-                            <h2 class="text-xl font-bold text-slate-900">Login do Porteiro</h2>
+                            <h2 class="text-xl font-bold text-slate-900">Login FrontGate</h2>
                             <p class="text-xs text-slate-500 mt-0.5">Informe o Código da Portaria, sua matrícula do contracheque e sua senha.</p>
                         </div>
 
@@ -376,7 +375,7 @@
                                     <span id="hdrPortariaCode" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-800 text-amber-400 border border-slate-700">PORT-2026</span>
                                 </div>
                                 <p class="text-xs text-slate-400 flex items-center gap-2">
-                                    <span>PortariaPro Enterprise</span><span>•</span>
+                                    <span>FrontGate Enterprise</span><span>•</span>
                                     <span id="hdrLiveClock" class="font-mono text-emerald-400 font-semibold">--:--:--</span>
                                 </p>
                             </div>
@@ -392,7 +391,7 @@
                             <div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Porteiro em Plantão</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">FrontGate — Em Plantão</span>
                                 </div>
                                 <p id="hdrPorterName" class="text-xs sm:text-sm font-bold text-white leading-tight">Porteiro</p>
                                 <p id="hdrPorterMeta" class="text-[11px] font-mono text-slate-400">Mat: ---- • Início: --:--</p>
@@ -743,6 +742,12 @@
                                 </div>
 
                                 <div>
+                                    <label for="pkgResidentPhone" class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Celular do Morador (WhatsApp)</label>
+                                    <input type="tel" id="pkgResidentPhone" inputmode="tel" autocomplete="off" maxlength="20" placeholder="DDD + número. Ex: (11) 98765-4321" oninput="this.dataset.auto=''" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono text-slate-900 focus:bg-white focus:ring-2 focus:ring-indigo-600 outline-none">
+                                    <p class="text-[11px] text-slate-400 mt-1">Com o celular, é gerado o código de retirada e o WhatsApp abre com o aviso pronto.</p>
+                                </div>
+
+                                <div>
                                     <label for="pkgTrackingNumber" class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">3. Número de Registro / Rastreio <span class="text-red-500">*</span></label>
                                     <input type="text" id="pkgTrackingNumber" required placeholder="Ex: BR269845120BR ou Código do Pacote" oninput="this.value = this.value.toUpperCase()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono font-bold uppercase text-slate-900 focus:bg-white focus:ring-2 focus:ring-indigo-600 outline-none">
                                 </div>
@@ -867,6 +872,10 @@
                     <label for="pickupPersonNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Quem retirou a encomenda? <span class="text-red-500">*</span></label>
                     <input type="text" id="pickupPersonNameInput" required placeholder="Nome completo de quem recebeu na portaria" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-900 focus:bg-white focus:ring-2 focus:ring-indigo-600 outline-none">
                     <button type="button" onclick="fillSameResidentOnPickup()" class="mt-1.5 text-[11px] font-bold text-indigo-600 hover:underline">Usar o nome do próprio destinatário</button>
+                </div>
+                <div id="pickupCodeBox" class="hidden">
+                    <label for="pickupCodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Código de retirada <span class="text-red-500">*</span></label>
+                    <input type="text" id="pickupCodeInput" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 dígitos que o morador recebeu" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-lg font-mono tracking-widest text-slate-900 focus:ring-2 focus:ring-indigo-600 outline-none">
                 </div>
                 <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
                     <span class="text-indigo-900">Porteiro registrando baixa:</span>
@@ -1982,6 +1991,45 @@
             `).join('');
         }
 
+        function normalizePhoneBR(v) {
+            let d = String(v || '').replace(/\D/g, '');
+            if ((d.length === 12 || d.length === 13) && d.startsWith('55')) d = d.slice(2);
+            return (d.length === 10 || d.length === 11) ? d : '';
+        }
+
+        function generatePickupCode() {
+            let code;
+            do { code = String(Math.floor(100000 + Math.random() * 900000)); }
+            while (state.packages.some(p => p.status === 'PENDING' && p.pickupCode === code));
+            return code;
+        }
+
+        function sendPackageAlert(pkgId) {
+            const ctx = getActiveContext();
+            const p = state.packages.find(x => x.id === pkgId);
+            if (!ctx || !p || !p.residentPhone || !p.pickupCode) return;
+            const msg = `Olá, ${p.residentName}! Chegou uma encomenda para ${formatUnitOrCompany(p.bloco, p.apartamento, p.serviceCompany)} na portaria do ${ctx.condo.name}.\nRegistro: ${p.trackingNumber}\nCódigo de retirada: *${p.pickupCode}*\nInforme este código ao retirar.`;
+            window.open(`https://wa.me/55${p.residentPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // Preenche o celular já cadastrado para o mesmo morador e unidade
+        function fillResidentPhone() {
+            const input = document.getElementById('pkgResidentPhone');
+            const ctx = getActiveContext();
+            if (!ctx || (input.value && input.dataset.auto !== '1')) return;
+            const apt = document.getElementById('pkgApartamento').value;
+            const bloco = document.getElementById('pkgBloco').value;
+            const name = document.getElementById('pkgResidentName').value.trim().toLowerCase();
+            const prev = state.packages
+                .filter(p => p.condoId === ctx.condo.id && p.residentPhone && p.bloco === bloco && p.apartamento === apt && p.residentName.toLowerCase() === name)
+                .sort((a, b) => String(b.receivedAt).localeCompare(String(a.receivedAt)))[0];
+            input.value = prev ? prev.residentPhone : '';
+            input.dataset.auto = '1';
+        }
+        ['input', 'change', 'click'].forEach(ev => document.addEventListener(ev, e => {
+            if (e.target.closest && e.target.closest('#pkgResidentName, #pkgApartamento, #pkgBloco, #unitResidentChips')) setTimeout(fillResidentPhone, 0);
+        }, true));
+
         function handleSavePackageSubmit(e) {
             e.preventDefault();
             const ctx = getActiveContext();
@@ -1999,11 +2047,19 @@
                 return;
             }
 
+            const phoneRaw = document.getElementById('pkgResidentPhone').value.trim();
+            const residentPhone = normalizePhoneBR(phoneRaw);
+            if (phoneRaw && !residentPhone) {
+                showToast('Celular inválido. Digite o DDD e o número.', 'warning');
+                return;
+            }
+            const pickupCode = residentPhone ? generatePickupCode() : '';
+
             state.packages.unshift({
                 id: 'pkg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
                 condoId: ctx.condo.id,
                 shiftId: ctx.shift.id,
-                serviceCompany: '', courierName, bloco, apartamento, residentName, trackingNumber, invoiceNumber,
+                serviceCompany: '', courierName, residentPhone, pickupCode, bloco, apartamento, residentName, trackingNumber, invoiceNumber,
                 photos: [...pendingPkgPhotos],
                 receivedAt: new Date().toISOString(),
                 receivedByPorterName: ctx.porter.name,
@@ -2023,6 +2079,7 @@
             updateResidentSuggestionsForUnit();
             refreshAllWorkspaceViews();
             showToast(`Encomenda registrada para ${formatUnitOrCompany(bloco, apartamento, '')} (${residentName})!`, 'success');
+            if (residentPhone) sendPackageAlert(state.packages[0].id);
         }
 
         function setPackageFilterMode(mode) {
@@ -2048,6 +2105,9 @@
             document.getElementById('pickupModalTracking').textContent = pkg.trackingNumber;
             document.getElementById('pickupModalPorterName').textContent = `${ctx.porter.name} (Mat. ${ctx.porter.matricula})`;
             document.getElementById('pickupPersonNameInput').value = '';
+            document.getElementById('pickupCodeInput').value = '';
+            document.getElementById('pickupCodeBox').classList.toggle('hidden', !pkg.pickupCode);
+            document.getElementById('pickupCodeInput').required = !!pkg.pickupCode;
 
             openModal('modalPickupPackage');
             setTimeout(() => document.getElementById('pickupPersonNameInput').focus(), 100);
@@ -2069,6 +2129,11 @@
             const pickedUpBy = document.getElementById('pickupPersonNameInput').value.trim();
             const pkg = state.packages.find(p => p.id === pkgId && p.condoId === ctx.condo.id);
             if (!pkg) return;
+
+            if (pkg.pickupCode && document.getElementById('pickupCodeInput').value.trim() !== pkg.pickupCode) {
+                showToast('Código de retirada incorreto.', 'warning');
+                return;
+            }
 
             pkg.status = 'PICKED_UP';
             pkg.pickedUpAt = new Date().toISOString();
@@ -2315,6 +2380,7 @@
 
                         <div class="shrink-0 flex justify-end">
                             ${p.status === 'PENDING' ? `
+                                ${p.pickupCode ? `<button type="button" onclick="sendPackageAlert('${p.id}')" class="mr-2 px-3 py-2.5 rounded-xl border border-emerald-600 text-emerald-700 text-xs font-bold">Reenviar aviso</button>` : ''}
                                 <button onclick="openPackagePickupModal('${p.id}')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 transition">
                                     <i data-lucide="package-check" class="w-4 h-4"></i><span>Registrar Retirada</span>
                                 </button>
@@ -2416,7 +2482,7 @@
             const pkgReceived = state.packages.filter(p => p.shiftId === shift.id);
             const pkgPending = state.packages.filter(p => p.condoId === condo.id && p.status === 'PENDING');
 
-            const subject = `[PortariaPro] Relatório de Plantão - ${condo.name} - ${shift.porterName} (Mat. ${shift.porterMatricula})`;
+            const subject = `[FrontGate] Relatório de Plantão - ${condo.name} - ${shift.porterName} (Mat. ${shift.porterMatricula})`;
 
             const lines = [
                 `====================================================================`,
@@ -2486,7 +2552,7 @@
             }
 
             lines.push(``);
-            lines.push(`Relatório gerado pelo sistema PortariaPro Enterprise.`);
+            lines.push(`Relatório gerado pelo sistema FrontGate Enterprise.`);
 
             return { subject, body: lines.join('\n'), recipient: condo.reportEmails || '', shift };
         }
@@ -3169,7 +3235,7 @@
         b.className = on ? TAB_ON : TAB_OFF;
     };
 
-    // ===== Abas novas: Recepção (Encomendas Avulsas) e Porteiro HD =====
+    // ===== Abas novas: Recepção (Encomendas Avulsas) e FrontGate HD =====
     function ppNoteCard(o, badge, color, ctx) {
         return `<div class="p-4 space-y-1"><div class="flex flex-wrap items-center gap-2 text-[11px]"><span class="px-2 py-0.5 rounded font-bold ${color}">${badge}</span><span class="text-slate-500">${formatDateTimeBR(o.createdAt)} • ${escapeHTML(o.authorName)} (Mat. ${escapeHTML(o.authorMat)})</span>${o.shiftId === ctx.shift.id ? '<span class="text-emerald-700 font-bold">Plantão atual</span>' : '<span class="text-slate-500">🔒 Plantão anterior</span>'}</div><p class="text-sm text-slate-800 whitespace-pre-wrap">${escapeHTML(o.text)}</p></div>`;
     }
@@ -3319,7 +3385,7 @@
         encBtn.insertAdjacentElement('afterend', rec);
         const hd = document.createElement('button');
         hd.id = 'mainTabBtn-hd'; hd.className = TAB_OFF; hd.onclick = () => switchMainTab('hd');
-        hd.innerHTML = '<i data-lucide="shield-check" class="w-4 h-4"></i><span>Porteiro HD</span>';
+        hd.innerHTML = '<i data-lucide="shield-check" class="w-4 h-4"></i><span>FrontGate HD</span>';
         rec.insertAdjacentElement('afterend', hd);
 
         const main = document.querySelector('#workspaceView main');
@@ -3344,7 +3410,7 @@
 
         const th = document.createElement('div');
         th.id = 'tabContent-hd'; th.className = 'hidden space-y-4 animate-fade-slide';
-        th.innerHTML = `<div><h2 class="text-lg font-bold text-slate-900">Porteiro HD</h2><p class="text-xs text-slate-500 mt-0.5">Relatório do plantão, ocorrências e rondas do HD de Plantão.</p></div>
+        th.innerHTML = `<div><h2 class="text-lg font-bold text-slate-900">FrontGate HD</h2><p class="text-xs text-slate-500 mt-0.5">Relatório do plantão, ocorrências e rondas do HD de Plantão.</p></div>
             <div class="${cardCls}"><div class="p-4">
                 <div id="hdForm" class="space-y-2">
                     <select id="hdNoteType" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold"><option value="RELATORIO">Relatório do Plantão</option><option value="OCORRENCIA">Ocorrência</option><option value="RONDA">Ronda</option></select>
@@ -3389,7 +3455,7 @@
         const os = state.occurrences.filter(o => o.shiftId === shiftId);
         if (!os.length) L.push('Relatório/Ocorrências do HD: nenhuma anotação.');
         os.slice().reverse().forEach(o => L.push(`[${o.type === 'OCORRENCIA' ? 'OCORRÊNCIA' : o.type === 'RONDA' ? 'RONDA' : o.type === 'LIVRO' ? 'LIVRO DA RECEPÇÃO' : o.type === 'ENC_AVULSA' ? 'ENCOMENDA AVULSA' : o.type === 'LIVRO_HD' ? 'LIVRO DO HD' : 'RELATÓRIO'}] ${formatDateTimeBR(o.createdAt)} - ${o.authorName} (Mat. ${o.authorMat}): ${o.text}`));
-        const tail = 'Relatório gerado pelo sistema PortariaPro Enterprise.';
+        const tail = 'Relatório gerado pelo sistema FrontGate Enterprise.';
         r.body = r.body.replace(tail, L.join('\n') + '\n\n' + tail);
         return r;
     };
@@ -3864,57 +3930,5 @@
 })();
 </script>
 
-<div id="fgGate" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950 text-white flex justify-center p-5"><div class="w-full max-w-md my-auto">
-<div class="text-center mb-6"><div class="text-3xl font-extrabold tracking-tight">Front Gate</div><div class="text-slate-400 text-sm mt-1">Acesso autorizado &middot; PortariaPro</div></div>
-<div id="fgClient" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-<label class="text-xs font-bold text-slate-400 uppercase">Senha de acesso</label>
-<input id="fgKey" autocomplete="off" placeholder="PP-XXXX-XXXX-XXXX" class="w-full px-3.5 py-3 rounded-xl bg-slate-800 border border-slate-700 font-mono uppercase outline-none focus:border-indigo-400">
-<button id="fgEnter" class="w-full py-3 rounded-xl bg-indigo-600 font-bold">Entrar</button>
-<button id="fgToMaster" aria-label=" " class="fixed bottom-0 left-0 w-16 h-16 opacity-0 z-[10000]"></button></div>
-<div id="fgMLogin" hidden class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-<input id="fgUser" autocomplete="off" placeholder="Login master" class="w-full px-3.5 py-3 rounded-xl bg-slate-800 border border-slate-700 outline-none">
-<input id="fgPass" type="password" placeholder="Senha master" class="w-full px-3.5 py-3 rounded-xl bg-slate-800 border border-slate-700 outline-none">
-<button id="fgMEnter" class="w-full py-3 rounded-xl bg-indigo-600 font-bold">Entrar como master</button>
-<button id="fgBack" class="w-full text-xs text-slate-500 underline">Voltar</button></div>
-<div id="fgPanel" hidden class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-<div class="font-bold">Painel master &middot; senhas de clientes</div>
-<div class="flex gap-2"><input id="fgLabel" placeholder="Nome do cliente / condom&iacute;nio" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 outline-none"><button id="fgGen" class="px-4 rounded-xl bg-emerald-600 font-bold text-sm">Gerar</button></div>
-<div id="fgList" class="space-y-2"></div>
-<button id="fgOpen" class="w-full py-3 rounded-xl bg-indigo-600 font-bold">Abrir o aplicativo</button>
-<button id="fgOut" class="w-full text-xs text-slate-500 underline">Sair do painel</button></div>
-<p id="fgMsg" class="text-rose-400 text-sm text-center mt-3 min-h-[20px]"></p></div></div>
-<script>
-(function(){
-const DB_URL=''; /* Firebase Realtime Database, ex: 'https://SEU-PROJETO-default-rtdb.firebaseio.com'. Vazio = modo teste (so neste navegador) */
-const MUSER='frontgate',MHASH="57c8d051f11ac8c24a5900f14f70a98e6f1a7a2cc4e5b9317d315fee6c1ba6a1";
-const $=i=>document.getElementById(i),msg=t=>$('fgMsg').textContent=t||'';
-const dev=localStorage.getItem('fg_dev')||(()=>{const d=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now();localStorage.setItem('fg_dev',d);return d})();
-const show=id=>['fgClient','fgMLogin','fgPanel'].forEach(x=>$(x).hidden=x!==id);
-async function all(){if(DB_URL){const r=await fetch(DB_URL+'/fg_keys.json');return (await r.json())||{}}return JSON.parse(localStorage.getItem('fg_keys')||'{}')}
-async function put(k,v){if(DB_URL){await fetch(DB_URL+'/fg_keys/'+k+'.json',{method:'PUT',body:JSON.stringify(v)})}else{const a=await all();if(v===null)delete a[k];else a[k]=v;localStorage.setItem('fg_keys',JSON.stringify(a))}}
-function unlock(){document.body.classList.remove('fg-locked');$('fgGate').style.display='none'}
-async function enter(k){try{const r=(await all())[k];
-if(!r||!r.active){localStorage.removeItem('fg_ok');return msg('Senha inv\u00e1lida ou revogada.')}
-if(r.dev&&r.dev!==dev)return msg('Esta senha j\u00e1 est\u00e1 em uso em outro aparelho. Fale com o administrador.');
-if(!r.dev){r.dev=dev;r.first=new Date().toISOString();await put(k,r)}
-localStorage.setItem('fg_ok',k);unlock()}catch(e){msg('Sem conex\u00e3o com o servidor de acesso.')}}
-async function render(){const a=await all();const rows=Object.entries(a).sort((x,y)=>(y[1].created||'').localeCompare(x[1].created||''));
-$('fgList').innerHTML=rows.map(([k,v])=>`<div class="bg-slate-800 rounded-xl p-3"><div class="font-mono font-bold text-sm">${k}</div><div class="text-xs text-slate-400">${escapeHTML(v.label||'')} &middot; ${!v.active?'Revogada':v.dev?'Em uso (aparelho vinculado)':'Livre'}</div><div class="flex flex-wrap gap-2 mt-2 text-xs">
-<button data-a="c" data-k="${k}" class="px-2.5 py-1.5 rounded-lg bg-slate-700">Copiar</button><button data-a="w" data-k="${k}" class="px-2.5 py-1.5 rounded-lg bg-emerald-700">Enviar WhatsApp</button>${v.dev?`<button data-a="f" data-k="${k}" class="px-2.5 py-1.5 rounded-lg bg-slate-700">Liberar aparelho</button>`:''}<button data-a="r" data-k="${k}" class="px-2.5 py-1.5 rounded-lg bg-slate-700">${v.active?'Revogar':'Reativar'}</button><button data-a="d" data-k="${k}" class="px-2.5 py-1.5 rounded-lg bg-rose-900">Excluir</button></div></div>`).join('')||'<div class="text-sm text-slate-500">Nenhuma senha criada ainda.</div>'}
-$('fgList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,a=await all(),r=a[k];
-if(b.dataset.a==='w'){window.open('https://wa.me/?text='+encodeURIComponent('Sua senha de acesso ao PortariaPro: '+k+'\nUse em apenas um aparelho. N\u00e3o perca nem compartilhe esta senha.'));return}
-if(b.dataset.a==='c'){navigator.clipboard&&navigator.clipboard.writeText(k);return msg('Copiado: '+k)}
-if(b.dataset.a==='f')r.dev='';if(b.dataset.a==='r')r.active=!r.active;
-await put(k,b.dataset.a==='d'?null:r);render()};
-$('fgGen').onclick=async()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',g=()=>[...crypto.getRandomValues(new Uint8Array(4))].map(n=>c[n%c.length]).join('');
-const k='PP-'+g()+'-'+g()+'-'+g();await put(k,{label:$('fgLabel').value.trim(),active:true,dev:'',created:new Date().toISOString()});$('fgLabel').value='';msg('');render()};
-$('fgEnter').onclick=()=>enter($('fgKey').value.trim().toUpperCase());
-$('fgKey').onkeydown=e=>{if(e.key==='Enter')$('fgEnter').click()};
-$('fgToMaster').onclick=()=>{msg();show('fgMLogin')};$('fgBack').onclick=()=>{msg();show('fgClient')};
-$('fgMEnter').onclick=()=>{if($('fgUser').value.replace(/\s+/g,'').toLowerCase()===MUSER&&sha256hex('frontgate|'+$('fgPass').value.replace(/\s+/g,'').toLowerCase())===MHASH){$('fgPass').value='';msg();show('fgPanel');render()}else msg('Login ou senha master incorretos.')};
-$('fgOpen').onclick=unlock;$('fgOut').onclick=()=>location.reload();
-const saved=localStorage.getItem('fg_ok');if(saved)enter(saved);
-})();
-</script>
 </body>
 </html>
